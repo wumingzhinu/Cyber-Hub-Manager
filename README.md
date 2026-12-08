@@ -1,5 +1,10 @@
 # Cyber Hub Manager — 0.1.59 development build
 
+> **基于上游项目 / Based on upstream project:** 本项目 **Cyber Hub Manager** 衍生自
+> [MP Manager](https://github.com/AbdurazaaqMohammed/MP-Manager)（作者 AbdurazaaqMohammed），
+> 在其文件管理器与 APK/DEX 编辑能力的基础上进行简体中文本地化与二次开发。
+> 本项目遵循与上游一致的开源协议（**GNU General Public License v3.0**），详见下方 [协议 / License](#协议--license) 章节。
+
 Android file manager and APK/DEX editor using a local WebView interface and native Java tools. Core tools work offline. Android 8.0 / API 26 or newer is required.
 
 Install `Cyber-Hub-Manager-0.1.59.apk` as an **Update** over the existing app. Package `com.cyberhub.manager`, development signer and local asset origin are unchanged; versionCode is 55. Do not uninstall if you want to keep the private Workspace.
@@ -199,3 +204,35 @@ node tests/performance-profile.cjs
 ```
 
 `tests/ui-smoke.cjs` is an optional Playwright visual harness and has not run successfully in this environment. Reference screenshots/videos are not redistributed in this package.
+
+## 协议 / License
+
+本项目 **Cyber Hub Manager** 衍生自上游项目 [MP Manager](https://github.com/AbdurazaaqMohammed/MP-Manager)
+（Copyright © AbdurazaaqMohammed）。为与上游保持一致，本项目整体采用
+**GNU General Public License v3.0（GPL-3.0）** 授权，协议全文见仓库根目录的 [LICENSE](LICENSE)。
+
+上游 [MP Manager](https://github.com/AbdurazaaqMohammed/MP-Manager) 同样以 GNU GPL v3 发布，
+本项目的二次开发成果遵循相同的协议与开源义务：你可以自由使用、修改和再分发本软件，
+但须保留版权与协议声明，并在分发派生作品时继续以 GPL-3.0 开源。
+
+```
+Cyber Hub Manager — Copyright © wumingzhinu
+Based on MP Manager — Copyright © AbdurazaaqMohammed
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+```
+
+第三方依赖（JAR、字体、前端库等）各自保留其原始许可；相关许可文本与来源信息见
+`licenses/`、`DEPENDENCIES.json` 及各依赖自带声明。第三方组件使用各自的许可（如 Apache-2.0、MIT、
+OFL、BSD、EPL 等），不改变本项目源码整体的 GPL-3.0 授权。
