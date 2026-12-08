@@ -49,7 +49,7 @@ public final class ElevatedAccess {
         }catch(Throwable t){return false;}
     }
 
-    /** Shizuku Manager 的「应用管理」按此元数据识别 v3 客户端（MT 管理器同样声明）。 */
+    /** Shizuku Manager 的「应用管理」按此元数据识别 v3 客户端。 */
     public static boolean v3SupportDeclared(Context c){
         try{
             android.os.Bundle meta=c.getPackageManager().getApplicationInfo(c.getPackageName(),PackageManager.GET_META_DATA).metaData;

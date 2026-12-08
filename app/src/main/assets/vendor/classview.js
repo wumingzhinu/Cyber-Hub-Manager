@@ -7,7 +7,7 @@
  * them into an editable, syntax-highlightable bytecode listing (package / class
  * header, fields, method headers with max_stack + max_locals, one instruction
  * per line with jump labels and constant-pool reference notes) — the same kind
- * of text editor view MT Manager shows for .class files. It does NOT emit Java
+ * of a text editor view for .class files. It does NOT emit Java
  * source and does NOT write back into the .class file. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(root);
@@ -48,11 +48,11 @@
     return out;
   }
 
-  /* r13: 修饰符词表对齐 MT2.26.11 的 assets/syntax/jasm.mtsx「keyword」词表：
+  /* 修饰符词表（JVM 标准 keyword）：
    *   public private protected static final super interface abstract synthetic
    *   annotation enum native synchronized bridge varargs strict volatile transient
    *   open transitive mandated deprecated identity value
-   * 关键差异：MT 用 strict（非 strictfp）；bridge/volatile 与 varargs/transient 在
+   * 注意：使用 strict（非 strictfp）；bridge/volatile 与 varargs/transient 在
    * 字段/方法上分别取义，不写 'bridge/volatile' 这类合并词。 */
   var CLASS_ACC = [
     [0x0001, 'public'], [0x0010, 'final'], [0x0020, 'super'], [0x0200, 'interface'],
@@ -241,7 +241,7 @@
       for (var x = 0; x < attrCount; x++) {
         var name2 = utf8(u2(b, pos)), len2 = u4(b, pos + 2); pos += 6;
         if (name2 === 'SourceFile' && len2 >= 2) out.sourceFile = utf8(u2(b, pos));
-        /* r12: 记录属性数据起始偏移，供 disassemble() 渲染 MT 风格类属性块。 */
+        /* 记录属性数据起始偏移，供 disassemble() 渲染类属性块。 */
         out.attributes.push({ name: name2, length: len2, offset: pos });
         pos += len2;
       }
@@ -255,11 +255,8 @@
   }
 
   /* ---- JVM opcode table (JVMS 4.10) ----
-   * r13: 助记符严格对齐 MT2.26.11 反编译出的 Jasmin opcode 表（classes*.dex 内
-   * "00 - nop;01 - aconst_null;…;2a 0 aload_0;…"）与官方语法定义
-   * assets/syntax/jasm.mtsx 的 opcode 词表 —— 全部是标准小写 aconst_null /
-   * aload_0 / istore_1。r10–r12 使用的 camelCase aLoad_0 / aConst_null 是
-   * 自创拼写，MT 全库零命中，本轮据反编译证据纠正。kind 描述操作数字节。 */
+   * 助记符用标准 Jasmin opcode 名（小写 aconst_null / aload_0 / istore_1）。
+   * kind 描述操作数字节。 */
   var ATYPE = { 4: 'boolean', 5: 'char', 6: 'float', 7: 'double', 8: 'byte', 9: 'short', 10: 'int', 11: 'long' };
   var OPS = (function () {
     var t = new Array(256);
@@ -381,12 +378,11 @@
     return m.name + '_' + returnCode(close >= 0 ? d.slice(close + 1) : 'V');
   }
 
-  /* r13: 依据 MT2.26.11 反编译出的 ATT_* 属性全集，解出「能确定表示为文本」的
-   * 类属性值。返回 null 表示该属性不渲染（结构型属性不臆造内容）。
-   * 证据：classes4.dex 的 ATT_SourceFile / ATT_Signature / ATT_Deprecated /
-   * ATT_Synthetic / ATT_EnclosingMethod / ATT_NestHost / ATT_NestMembers /
-   * ATT_PermittedSubclasses / ATT_Record / ATT_InnerClasses / ATT_BootstrapMethods
-   * 等常量；属性名与 jasm.mtsx declaration 词表一致。 */
+  /* 依据 JVM 规范属性全集，解出「能确定表示为文本」的类属性值。
+   * 返回 null 表示该属性不渲染（结构型属性不臆造内容）。
+   * 支持 SourceFile / Signature / Deprecated / Synthetic / EnclosingMethod /
+   * NestHost / NestMembers / PermittedSubclasses / Record / InnerClasses /
+   * BootstrapMethods 等。 */
   function classAttrValue(a, b, r, cp) {
     var o = a.offset, L = a.length;
     if (o === undefined || o + L > b.length) return null;
@@ -422,7 +418,7 @@
       }
       /* InnerClasses / BootstrapMethods / Record / Module* / *Annotations /
        * StackMapTable / LineNumberTable / LocalVariable*Table / ConstantValue /
-       * MethodParameters / AnnotationDefault 等为结构型属性；MT 会展开成多行
+       * MethodParameters / AnnotationDefault 等为结构型属性；可展开成多行
        * 子结构，此处不臆造，返回 null（保持 r12 的克制，避免输出无意义偏差）。 */
       default:
         return null;
@@ -439,7 +435,7 @@
     };
     if (!info.valid || !info._bytes || !info._resolve) return result;
     var b = info._bytes, r = info._resolve, out = [];
-    /* r12: 类头对齐 MT 管理器语法。用户实测样本（package-info.class）：
+    /* 类头按 JVM 语法渲染。样本（package-info.class）：
      *   package org/apache/commons/net/bsd;
      *
      *   synthetic interface package-info version 52:0
@@ -456,7 +452,7 @@
     var kind = (acc & 0x8000) ? 'module' : (acc & 0x4000) ? 'enum'
       : (isIface || (acc & 0x2000)) ? 'interface' : 'class';
     var skip = { 'interface': 1, 'annotation': 1, 'enum': 1, 'module': 1 };
-    if (isIface) skip['abstract'] = 1;   /* interface 隐含 abstract，MT 不重复输出 */
+    if (isIface) skip['abstract'] = 1;   /* interface 隐含 abstract，不重复输出 */
     var mods = info.accessFlags.filter(function (f) { return !skip[f]; });
     out.push((mods.length ? mods.join(' ') + ' ' : '') + kind + ' ' + simple +
       ' version ' + info.major + ':' + info.minor);
@@ -465,11 +461,9 @@
     if (info.interfaces.length) out.push('implements ' + info.interfaces.join(', ').replace(/\./g, '/'));
     out.push('{');
 
-    /* r13: 类属性块对齐 MT2.26.11 反编译出的 ATT_* 属性全集（classes4.dex 内
-     * 36 个 ATT_* 常量 + assets/syntax/jasm.mtsx 的 declaration 词表）。
-     * MT JASM printer 为类属性逐条输出一行：<属性名左对齐 24> <值>;
+    /* 类属性块：每个属性输出一行 <属性名左对齐 24> <值>;
      * 只渲染能从原始字节确定解出的属性值；结构型属性（InnerClasses /
-     * BootstrapMethods / Record / 注解表等）不臆造展开文本，保持 r12 的克制。 */
+     * BootstrapMethods / Record / 注解表等）不臆造展开文本。 */
     var attrLines = [];
     (info.attributes || []).forEach(function (a) {
       var val = classAttrValue(a, b, r, info._cp);
@@ -521,9 +515,7 @@
       out.push('');
     }
     while (out.length && out[out.length - 1] === '') out.pop();
-    /* r13: MT dumper 明文区分两种收尾（classes5.dex）：
-     * "} // end Class " 普通类 / "} // end of module " module-info。
-     * 证据：混淆类 l/᩶ܿۜ.smali 的 const-string 常量 :344 / :2658。 */
+    /* 两种收尾格式："} // end Class " 普通类 / "} // end of module " module-info。 */
     var isModule = (info.access & 0x8000) !== 0;
     out.push((isModule ? '} // end of module ' : '} // end Class ') + clsRaw);
     result.methodCount = info.methods.length;

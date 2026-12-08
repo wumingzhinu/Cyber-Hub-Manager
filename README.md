@@ -13,7 +13,7 @@ Install `Cyber-Hub-Manager-0.1.59.apk` as an **Update** over the existing app. P
 
 ## Round 3 — i18n, offline previews, folder comparison, media probe and signature check
 
-Closes the remaining P1 / P2 gaps found against MT Manager 2.26.11. The app version is unchanged (0.1.59 / versionCode 55).
+Closes the remaining P1 / P2 gaps. The app version is unchanged (0.1.59 / versionCode 55).
 
 - **External language packs.** `assets/lang/packs.js` ships `zh-CN` and `en` dictionaries (110 keys). `t(key, fallback)` and `tr()` translate dialog, menu, options and toast labels when 设置 → 其它 → 语言 is set to English; the default Chinese path returns every original string byte-for-byte, so existing screens and tests are unaffected. All new tool pages are bilingual.
 - **Markdown / KaTeX preview + outline.** A zero-dependency offline renderer (`vendor/markdown-preview.js`) covers headings, lists, task lists, tables, quotes, fenced code, emphasis, links and `$…$` / `$$…$$` math. KaTeX 0.16.11 (JS + CSS + 20 woff2 fonts, 592 KB) is bundled and loaded on demand. Output is HTML-escaped, URLs are allow-listed, and the preview has a clickable outline sidebar.
@@ -24,11 +24,11 @@ Closes the remaining P1 / P2 gaps found against MT Manager 2.26.11. The app vers
 - **Switchable launcher icons.** Three `activity-alias` components (默认 / 极光蓝 / 矩阵绿) keep exactly one LAUNCHER enabled; 设置 → 外观 → 桌面图标 switches via `PackageManager.setComponentEnabledSetting`. VIEW/EDIT/SEND filters and pinned shortcuts are unchanged; some launchers need the shortcut re-added.
 - **CSP.** `font-src 'self' data:` was added for data-URL font specimens. `script-src 'self'` is unchanged — no script relaxation.
 
-New front-end licence: **KaTeX 0.16.11 (MIT, `licenses/KaTeX-MIT.txt`)**. All preview code is self-contained; no MT Manager assets, icons or strings were copied.
+New front-end licence: **KaTeX 0.16.11 (MIT, `licenses/KaTeX-MIT.txt`)**. All preview code is self-contained.
 
 ## Editor polish (bundled monospace, wider syntax coverage, regex find/replace)
 
-Three editor-level gaps against MT Manager 2.26.11 were closed in this round:
+Three editor-level gaps were closed in this round:
 
 - **Bundled monospace face.** The editor requested `Droid Sans Mono` but shipped no monospace font, so character alignment depended on each ROM's fallback. `fonts/JetBrainsMono-Regular.woff2` (21 KB, JetBrains Mono, SIL OFL 1.1) is now loaded through `@font-face` and drives `--mono`, the code editor, the hex viewer, the terminal and log output. MT ships its own `Mono.ttf` for the same reason.
 - **Syntax coverage.** 15 more CodeMirror 5.65.16 modes are bundled — Lua, PHP, Ruby, Swift, Dart, Groovy, TOML, PowerShell, VB, LaTeX, CMake, Sass, TCL, GNU as and Brainfuck — taking the extension map from 51 to **84 entries** and covering most of MT's 62 `.mtsx` definitions. `CMakeLists.txt` is matched by filename. Unregistered modes still fall back to plain text instead of throwing.

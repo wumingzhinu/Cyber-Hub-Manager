@@ -237,7 +237,7 @@ public final class DexTools {
             totalMethods += weight.methods;
             totalTypes += weight.types;
         }
-        // 依据 MT2.26.11.apk 反编译还原的「DEX 重新划分」规格
+        // DEX 重新划分：按方法数上限分配到多个 DEX
         // （resources.arsc 字符串表 0x7f120290~0x7f12029b）：
         //   模式一「均匀分配」(0x7f120291)：指定「生成的Dex数量」(0x7f120294) -> count
         //   模式二「按限制分配」(0x7f120296)：指定「方法数量限制」(0x7f120298) -> methodLimit

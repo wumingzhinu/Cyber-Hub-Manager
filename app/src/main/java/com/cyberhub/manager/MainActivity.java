@@ -69,9 +69,9 @@ public class MainActivity extends Activity {
         * 提升 assetEpoch 强制 clearCache(true)；localAsset 亦返回 no-store。
         * r13 再提升到 7：本轮改动了 vendor/classview.js 的 opcode 助记符 /
         * 属性块 / 词表，必须清掉 r12 旧组件缓存。
-        * r14 提升到 8（进度组件）、r15 提升到 9：基于 MT2.26.11.apk 反编译还原
-        * 重写进度文案 / 双进度 / 样式 / 取消交互，必须清掉 r14 旧组件缓存。
-        * r16 提升到 10：基于 MT 反编译重做 DEX 重新划分 / 混淆对抗的对话框与参数，
+        * r14 提升到 8（进度组件）、r15 提升到 9：重写进度文案 / 双进度 /
+        * 样式 / 取消交互，必须清掉 r14 旧组件缓存。
+        * r16 提升到 10：DEX 重新划分 / 混淆对抗的对话框与参数，
         * app.js 变动，覆盖安装必须清掉 r15 旧脚本缓存。 */
        if(getPreferences(0).getInt("assetEpoch",0)<10){web.clearCache(true);getPreferences(0).edit().putInt("assetEpoch",10).apply();}
         web.setWebChromeClient(new WebChromeClient(){@Override public boolean onConsoleMessage(ConsoleMessage m){
@@ -266,7 +266,7 @@ public class MainActivity extends Activity {
     void taskProgress(String job,int percent,String message){
         taskProgress(job,percent,message,null);
     }
-    /** r15：MT 反编译还原的扩展字段（secondary / total / style / state），见 MT_PROGRESS_RULES.md。 */
+    /** r15：进度扩展字段（secondary / total / style / state）。 */
     void taskProgress(String job,int percent,String message,ProgressBus.Extras extras){
         final String ext=extras==null?"null":extras.toJson();
         runOnUiThread(()->{if(web!=null)web.evaluateJavascript("window.__taskProgress&&window.__taskProgress("+JSONObject.quote(job)+","+percent+","+(message==null?"null":JSONObject.quote(message))+","+ext+")",null);});

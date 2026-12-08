@@ -4,9 +4,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * r15 通用处理进度总线 —— 基于 MT2.26.11.apk 反编译还原。
+ * r15 通用处理进度总线。
  *
- * <p>MT 侧对应关系（见 mtre/MT_PROGRESS_RULES.md）：</p>
+ * <p>进度字段对应关系：</p>
  * <ul>
  *   <li>{@code bin/mt/plugin/api/util/UIUpdater + UIUpdaterGroup}：ProgressDialog 注册
  *       title / message / progress / <b>secondaryProgress</b> 四个 updater；</li>

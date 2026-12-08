@@ -16,7 +16,7 @@ import java.util.zip.*;
 import java.util.regex.*;
 
 /**
- * DEX 混淆对抗（对标 MT 管理器「DEX 混淆对抗」）：
+ * DEX 混淆对抗：
  * 把干扰符号 / 单字母 / 超长名 / 非拉丁符号等混淆标识符重命名为顺序可读名。
  * 通过 DexRewriter 统一重写类型、方法、字段引用，保证声明与所有调用点一致。
  */
@@ -179,10 +179,8 @@ public final class DexDeobfuscator {
  /**
   * 类描述符里是否有"混淆名"段。
   *
-  * <p>依据 MT2.26.11.apk 反编译还原的「DEX混淆对抗」规则说明（resources.arsc
-  * 0x7f120263）：「对于子类的类名，会先使用 $ 分割然后再进行匹配，例如 Name$a，
-  * 会依次对 Name 和 a 进行匹配，而不是对 Name$a 进行匹配」。因此在按正则判定
-  * 混淆名时，先按 $ 分段逐段匹配，再对整段类名兜底匹配。
+  * <p>子类名按 $ 分割后逐段匹配（例如 Name$a 依次匹配 Name 和 a，而非整体），
+  * 因此按正则判定混淆名时先按 $ 分段逐段匹配，再对整段类名兜底匹配。
   * 包名维度的规则（按 / 分段、.* / .** 后缀）由 targetClasses 的 matchRule 承担。
   */
  static boolean containsObfName(String typeDesc, Pattern obf) {

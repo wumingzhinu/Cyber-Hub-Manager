@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""r10/r11 .class「MT 同款字节码反汇编编辑器」自检：静态约束 + Node 真实反汇编。
+"""r10/r11 .class 字节码反汇编编辑器自检：静态约束 + Node 真实反汇编。
 
 背景（r9）：点 .class 进的是「类信息查看器」四标签表格。用户要求改成
-MT 管理器那样的代码视图：深色代码区、行号、语法高亮、顶部工具栏、
+代码视图：深色代码区、行号、语法高亮、顶部工具栏、
 底部符号栏，正文是逐条 JVM 指令而不是字段表格。
 
 r11 追加修复：用户反馈「JAR / 归档内的 .class 仍是四标签表格」。根因是
@@ -134,7 +134,7 @@ require("$(\'#content\').classList.toggle(\'classEditor\',e.kind===\'class\')" i
 require("$('#content').classList.remove('classEditor')" in app_js,
         'goBack() 未清理 classEditor，退出后会污染其他页面配色')
 for token in ['#content.classEditor .CodeMirror', '.cm-keyword', '.cm-builtin', '.cm-meta', '.cm-type']:
-    require(token in style_css, 'style.css 缺少 MT 同款配色 ' + token)
+    require(token in style_css, 'style.css 缺少配色 ' + token)
 for token in ["e.kind==='class'?'CLASS'", "e.kind==='class'?'smali'"]:
     require(token in app_js, '编辑器状态栏 / 字体未适配 class：' + token)
 
@@ -155,7 +155,7 @@ require("else if(e.kind==='class'&&e.file)await classScreen(e.file);" in app_js,
 # --- 7. 版本标记 / 关于页 / DataEngine.fileData 通道未回归 ---
 m_build = re.search(r"const UI_BUILD='r(\d+)';", app_js)
 require(m_build is not None and int(m_build.group(1)) >= 10, 'UI_BUILD 未更新为 r10')
-require('r10 .class 打开方式对标 MT 管理器' in app_js, '关于页缺少 r10 版本说明')
+require('r10 .class 打开方式升级' in app_js, '关于页缺少 r10 版本说明')
 require('r9 修复 .class 文件无法打开' in app_js, '关于页 r9 版本说明被误删')
 data_engine = read(os.path.join(ROOT, 'app', 'src', 'main', 'java', 'com', 'cyberhub', 'manager', 'DataEngine.java'))
 require('case "fileData":return ExtraTools.fileData(resolve(a));' in data_engine,
@@ -219,11 +219,11 @@ for token in ['package demo;', 'public super class Sample version 52:0',
               'if_icmpge', 'L5e', 'newarray', 'byte', 'areturn',
               'throws java.lang.Exception', 'Class java/lang/Exception',
               'Method decode_B:"([Ljava/lang/String;)[B"']:
-    require(token in text, '反汇编文本缺少 MT 同款元素：' + token)
+    require(token in text, '反汇编文本缺少元素：' + token)
 require('} // end Class demo/Sample' in text and '// SourceFile' not in text,
-        'r12: 反汇编正文应有 MT 类体收尾，且不混入 // 元信息注释')
+        'r12: 反汇编正文应有类体收尾，且不混入 // 元信息注释')
 require('  SourceFile' in text and 'version 52:0' in text,
-        'r12: 类属性块与 major:minor 版本格式应对齐 MT')
+        'r12: 类属性块与 major:minor 版本格式应正确')
 require('classInfoScreen' not in text and '概览' not in text,
         '反汇编正文不应再是 r9 的四标签表格内容')
 

@@ -1,6 +1,6 @@
 // .class 打开分发冒烟：真实 app.js + classview.js 在 happy-dom 中点击文件，核对走的 rpc 动作与渲染。
 // r9 之前 .class 被判为 'file' → openText() → rpc('read') → 后端扫到 0x00 抛「二进制文件…」；
-// r9 改成四标签「类信息查看器」；r10 依用户要求对标 MT 管理器，改为「字节码反汇编文本编辑器」：
+// r9 改成四标签「类信息查看器」；r10 改为「字节码反汇编文本编辑器」：
 // 深色代码区 + 行号 + 语法高亮 + 顶部工具栏 + 底部符号栏，正文是逐条 JVM 指令。
 // 原查看器保留为 classInfoScreen()，从右上菜单进入。txt / blob.bin 行为不变。
 const fs = require('fs'), path = require('path'), assert = require('assert');
@@ -82,9 +82,9 @@ const fs = require('fs'), path = require('path'), assert = require('assert');
   assert(String(ed.text).includes('Method java/lang/Object."<init>":"()V";'), '反汇编正文应含常量池引用注释');
   assert(String(ed.text).includes('L24:') && String(ed.text).includes('if_icmpge'), '反汇编正文应含跳转标签与条件跳转');
   assert(!w.document.querySelector('.cvTabs'), 'r10 默认视图不应再是 r9 类信息查看器');
-  pass('.class 默认打开为 MT 同款反汇编代码视图（指令 / 标签 / 引用注释）');
+  pass('.class 默认打开为反汇编代码视图（指令 / 标签 / 引用注释）');
 
-  // 3) MT 同款编辑器外观：代码区、配色类、工具栏、状态栏、底部符号栏、语法高亮 token
+  // 3) 编辑器外观：代码区、配色类、工具栏、状态栏、底部符号栏、语法高亮 token
   assert(w.document.querySelector('#codehost'), '应创建 CodeMirror 代码宿主');
   assert(w.document.querySelector('#content').classList.contains('classEditor'), '代码区应带 classEditor 深色配色类');
   assert(w.document.querySelector('#codehost .CodeMirror'), '应实例化 CodeMirror 编辑器');
@@ -109,12 +109,12 @@ const fs = require('fs'), path = require('path'), assert = require('assert');
       label:toks('L24:     iload 4'),instr:toks('aload_0'),
       ref:toks('Method java/lang/Object."<init>":"()V";')});
   })()`));
-  /* r13: 词表对齐 MT 的 jasm.mtsx —— package/class 属 declaration(type)，
+  /* 词表：package/class 属 declaration(type)，
    * opcode 属 keyword（标准小写 aload_0），不再是 builtin 兜底色。 */
   assert(modeTokens.head.includes('type'), 'package 声明应着 declaration(type) 色');
   assert(modeTokens.cls.includes('keyword') && modeTokens.cls.includes('number'), '类版本头应有着色');
   assert(modeTokens.label.includes('meta'), '跳转标签 L24: 应着 meta 蓝色');
-  assert(modeTokens.instr.includes('keyword'), 'MT 标准小写 opcode aload_0 应着 keyword 色');
+  assert(modeTokens.instr.includes('keyword'), '小写 opcode aload_0 应着 keyword 色');
   assert(modeTokens.ref.includes('type') && modeTokens.ref.includes('string'), '常量池引用与方法签名应着 type/string 色');
   pass('编辑器外观：深色代码区 / 7 键工具栏 / 状态栏 / 符号栏 / 五类语法高亮');
 

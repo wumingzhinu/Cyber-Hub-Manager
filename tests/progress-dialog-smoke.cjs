@@ -69,14 +69,14 @@ const job = out.taskProgressOpen('Dex转Jar');
 ck(typeof job === 'string' && job.length > 1, 'taskProgressOpen 应返回 job id');
 ck(dialog.hidden === false, '打开后对话框应显示');
 ck(els['#tpTitle'].textContent === 'Dex转Jar', '标题应为 Dex转Jar');
-ck(els['#tpMsg'].textContent === '处理中…', '默认说明应为 MT arsc 的 处理中…');
+ck(els['#tpMsg'].textContent === '处理中…', '默认说明应为「处理中…」');
 ck(dialog._cls.has('indeterminate'), '打开时应处于不确定进度');
 ck(els['#tpFill'].style.width === '0%', '初始填充宽度应为 0%');
 
 ctx.window.__taskProgress(job, 42, '正在反编译 classes.dex');
 ck(els['#tpFill'].style.width === '42%', '收到 42 后填充宽度应为 42%');
 ck(!dialog._cls.has('indeterminate'), '收到确定百分比后应移除不确定动画');
-ck(els['#tpMsg'].textContent === '正在反编译… classes.dex', '说明文字应按 MT「正在 XXX…」格式规范化');
+ck(els['#tpMsg'].textContent === '正在反编译… classes.dex', '说明文字应按「正在 XXX…」格式规范化');
 
 ctx.window.__taskProgress('t-not-current', 88, '不应生效');
 ck(els['#tpFill'].style.width === '42%', '非当前 job 的进度应被忽略');

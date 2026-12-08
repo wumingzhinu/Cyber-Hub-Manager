@@ -3,7 +3,7 @@
 """r14: 统一处理进度对话框自检。
 
 覆盖：
-  1) 前端 DOM / MT 同款样式（标题 + 处理中 + 蓝色进度条 + 不确定动画）；
+  1) 前端 DOM / 样式（标题 + 处理中 + 蓝色进度条 + 不确定动画）；
   2) app.js 的 TASK_TITLES / taskProgressOpen / __taskProgress / taskProgressClose；
   3) rpc() 自动挂载与成功 / 失败关闭；
   4) 原生 ProgressBus 线程内进度总线与节流；
@@ -58,7 +58,7 @@ ck('.taskProgress{position:fixed' in css, 'style.css 缺全屏遮罩定位')
 ck('.taskProgress[hidden]{display:none}' in css, 'style.css 缺 hidden 规则')
 ck('.tpCard{' in css and '.tpTitle{' in css and '.tpMsg{' in css, 'style.css 缺卡片/标题/说明样式')
 ck('.tpTrack{' in css and '.tpFill{' in css, 'style.css 缺进度轨道/填充样式')
-ck('background:var(--blue)' in css, '进度填充应使用主题蓝色（对标 MT）')
+ck('background:var(--blue)' in css, '进度填充应使用主题蓝色')
 ck('.taskProgress.indeterminate .tpFill' in css, '缺不确定进度动画样式')
 ck('@keyframes tpIndet' in css, '缺不确定进度关键帧')
 ck('#000000a8' in css, '缺半透明遮罩')

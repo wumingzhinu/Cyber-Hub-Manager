@@ -1,5 +1,5 @@
 // r11 归档内 .class 打开分发冒烟：真实 app.js 在 happy-dom 中点开 JAR/ZIP/APK
-// 归档内的 .class 条目，核对无论 classview.js 版本如何都进入 MT 同款深色
+// 归档内的 .class 条目，核对无论 classview.js 版本如何都进入深色
 // 反汇编代码编辑器，绝不回退到 r9「类信息查看器」四标签表格。
 //
 // 覆盖三条路径：

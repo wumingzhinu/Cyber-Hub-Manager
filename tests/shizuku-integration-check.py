@@ -7,7 +7,7 @@ content://<packageName>.shizuku 查找 provider 拿 binder——若 authorities 
 字面量 ${applicationId}.shizuku，则 binder 永远无法送达，Shizuku 全部检测失败，
 设备上表现为「服务明明在运行，应用却一直显示 Shizuku 未运行」。
 
-背景（r5 根因修复，对照 MT 管理器 2.26.11）：Shizuku 服务端
+背景（r5 根因修复）：Shizuku 服务端
 server/src/main/java/rikka/shizuku/server/BinderSender.java 的 sendBinder() 只读取
 PackageInfo.requestedPermissions（GET_PERMISSIONS），仅当应用声明了
 moe.shizuku.manager.permission.API_V23 时才调用 sendBinderToUserApp，否则直接
